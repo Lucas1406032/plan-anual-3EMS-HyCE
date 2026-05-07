@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificación Anual · Matemática CSH2 · 3° EMS HCE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --ink: #1a1714;
+    --muted: #7a7268;
+    --rule: #d4cec4;
+    --mat-col: #b5451b;
+    --mat-bg: #fdf1ee;
+    --vec-col: #2563a8;
+    --vec-bg: #eef4fd;
+    --lim-col: #2a7a4b;
+    --lim-bg: #edf7f2;
+    --der-col: #7c3aed;
+    --der-bg: #f5f0fd;
+    --accent: #e8b84b;
+    --card: #ffffff;
+    --shadow: 0 2px 16px rgba(26,23,20,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border: 40px solid var(--accent);
+    border-radius: 50%;
+    opacity: .12;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 160px; height: 160px;
+    background: var(--accent);
+    opacity: .06;
+    transform: rotate(45deg);
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .75rem;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+  .header-sub {
+    font-size: .85rem;
+    color: #a09890;
+    letter-spacing: .04em;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    padding: .35rem 1rem;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #c8c0b8;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-section {
+    background: var(--ink);
+    padding: 0 2rem 2rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  .progress-label {
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #6a6058;
+    margin-bottom: .6rem;
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 3px;
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .progress-seg {
+    height: 100%;
+    border-radius: 2px;
+    transition: opacity .3s;
+  }
+  .progress-seg.mat { background: var(--mat-col); flex: 10; }
+  .progress-seg.vec { background: var(--vec-col); flex: 8; }
+  .progress-seg.lim { background: var(--lim-col); flex: 8; }
+  .progress-seg.der { background: var(--der-col); flex: 6; }
+  .progress-weeks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: .5rem;
+    font-size: .65rem;
+    color: #6a6058;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* ── TOP ACTIONS ── */
+  .top-actions {
+    display: flex;
+    gap: .75rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .55rem 1.25rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: var(--card);
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .btn:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #2d2926; color: var(--bg); }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 720px) { .overview-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .overview-grid { grid-template-columns: 1fr; } }
+
+  .ov-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid transparent;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,23,20,0.13); }
+  .ov-card.mat { border-color: var(--mat-col); }
+  .ov-card.vec { border-color: var(--vec-col); }
+  .ov-card.lim { border-color: var(--lim-col); }
+  .ov-card.der { border-color: var(--der-col); }
+  .ov-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin-bottom: .25rem;
+  }
+  .ov-card.mat .ov-num { color: var(--mat-col); }
+  .ov-card.vec .ov-num { color: var(--vec-col); }
+  .ov-card.lim .ov-num { color: var(--lim-col); }
+  .ov-card.der .ov-num { color: var(--der-col); }
+  .ov-unit { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .ov-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: .75rem;
+  }
+  .ov-hint { font-size: .72rem; color: var(--muted); margin-top: .25rem; }
+
+  /* ── SECTION BLOCK ── */
+  .section-block {
+    margin-bottom: 2.5rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 1.75rem;
+    cursor: pointer;
+    user-select: none;
+    transition: filter .15s;
+    position: relative;
+  }
+  .section-header:hover { filter: brightness(.96); }
+
+  .section-block.mat .section-header { background: var(--mat-bg); border-left: 5px solid var(--mat-col); }
+  .section-block.vec .section-header { background: var(--vec-bg); border-left: 5px solid var(--vec-col); }
+  .section-block.lim .section-header { background: var(--lim-bg); border-left: 5px solid var(--lim-col); }
+  .section-block.der .section-header { background: var(--der-bg); border-left: 5px solid var(--der-col); }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .mat .section-icon { background: var(--mat-col); }
+  .vec .section-icon { background: var(--vec-col); }
+  .lim .section-icon { background: var(--lim-col); }
+  .der .section-icon { background: var(--der-col); }
+
+  .section-title-wrap { flex: 1; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .section-weeks-badge {
+    font-size: .67rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .1rem;
+  }
+
+  .chevron {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.08);
+    display: grid; place-items: center;
+    transition: transform .3s;
+    flex-shrink: 0;
+    font-size: .8rem;
+  }
+  .section-block.open .chevron { transform: rotate(180deg); }
+
+  /* ── SECTION BODY ── */
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1);
+    background: var(--card);
+  }
+  .section-block.open .section-body { max-height: 6000px; }
+  .section-body-inner { padding: 1.75rem; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .45rem 1rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .mat .tab-btn.active { background: var(--mat-col); border-color: var(--mat-col); color: #fff; }
+  .vec .tab-btn.active { background: var(--vec-col); border-color: var(--vec-col); color: #fff; }
+  .lim .tab-btn.active { background: var(--lim-col); border-color: var(--lim-col); color: #fff; }
+  .der .tab-btn.active { background: var(--der-col); border-color: var(--der-col); color: #fff; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: none; } }
+
+  /* ── CONTENT STYLES ── */
+  .subsection-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .content-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .content-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    font-size: .83rem;
+    line-height: 1.5;
+    padding: .7rem 1rem;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .content-list li .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: .4rem;
+  }
+  .mat .content-list li .dot { background: var(--mat-col); }
+  .vec .content-list li .dot { background: var(--vec-col); }
+  .lim .content-list li .dot { background: var(--lim-col); }
+  .der .content-list li .dot { background: var(--der-col); }
+
+  /* objectives grid */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) { .obj-grid { grid-template-columns: 1fr; } }
+
+  .obj-card {
+    border-radius: 10px;
+    border: 1.5px solid var(--rule);
+    padding: 1rem 1.1rem;
+    font-size: .8rem;
+  }
+  .obj-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .mat .obj-label { color: var(--mat-col); }
+  .vec .obj-label { color: var(--vec-col); }
+  .lim .obj-label { color: var(--lim-col); }
+  .der .obj-label { color: var(--der-col); }
+
+  .obj-text { color: var(--ink); line-height: 1.55; }
+
+  .indicators-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin-top: .75rem;
+  }
+  .indicators-list li {
+    font-size: .78rem;
+    padding: .45rem .7rem;
+    border-radius: 6px;
+    line-height: 1.5;
+    display: flex; gap: .5rem; align-items: flex-start;
+  }
+  .mat .indicators-list li { background: var(--mat-bg); }
+  .vec .indicators-list li { background: var(--vec-bg); }
+  .lim .indicators-list li { background: var(--lim-bg); }
+  .der .indicators-list li { background: var(--der-bg); }
+  .indicators-list li::before { content: '→'; flex-shrink:0; font-size: .72rem; margin-top: .15rem; }
+  .mat .indicators-list li::before { color: var(--mat-col); }
+  .vec .indicators-list li::before { color: var(--vec-col); }
+  .lim .indicators-list li::before { color: var(--lim-col); }
+  .der .indicators-list li::before { color: var(--der-col); }
+
+  /* weekly timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  .week-label {
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+  }
+  .week-bar-wrap { position: relative; }
+  .week-bar {
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 .75rem;
+    font-size: .72rem;
+    color: white;
+    font-weight: 500;
+    letter-spacing: .03em;
+    position: relative;
+    overflow: hidden;
+  }
+  .week-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,.15));
+  }
+  .mat .week-bar { background: var(--mat-col); }
+  .vec .week-bar { background: var(--vec-col); }
+  .lim .week-bar { background: var(--lim-col); }
+  .der .week-bar { background: var(--der-col); }
+
+  /* methodology callout */
+  .method-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 1.2rem 1.3rem;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 1rem;
+    font-size: .82rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .method-box strong { font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  /* ── BIBLIOGRAPHY SECTION ── */
+  .bib-section {
+    margin-top: 3rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .bib-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 1.75rem;
+    background: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    color: var(--bg);
+  }
+  .bib-header-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    flex: 1;
+  }
+  .bib-header-sub { font-size: .72rem; color: #a09890; letter-spacing: .05em; }
+  .bib-chevron {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    display: grid; place-items: center;
+    transition: transform .3s;
+    font-size: .8rem;
+    color: var(--bg);
+  }
+  .bib-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1);
+    background: var(--card);
+  }
+  .bib-body-inner { padding: 1.75rem; }
+
+  .bib-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .bib-tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .45rem 1rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .bib-tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .bib-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    font-size: .8rem;
+  }
+  .bib-badge {
+    display: inline-block;
+    font-size: .65rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .08em;
+    padding: .15rem .55rem;
+    border-radius: 4px;
+    margin-bottom: .4rem;
+  }
+  .bib-libro { background: #eef4fd; color: #2563a8; }
+  .bib-digital { background: #edf7f2; color: #2a7a4b; }
+  .bib-inst { background: #fdf1ee; color: #b5451b; }
+  .bib-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .82rem; margin-bottom: .15rem; }
+  .bib-author { color: var(--muted); font-size: .76rem; margin-bottom: .3rem; }
+  .bib-link {
+    font-size: .73rem;
+    color: var(--vec-col);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .bib-link:hover { text-decoration: underline; }
+  .bib-panel { display: none; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--ink);
+    color: #6a6058;
+    text-align: center;
+    padding: 2rem;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .top-actions, .bib-section { display: none; }
+    .section-body { max-height: none !important; }
+    .section-block { page-break-inside: avoid; }
+    .tab-panel { display: block !important; }
+    .tabs { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-tag">Versión Final · Comisión de Programa</div>
+  <h1 class="header-title">Planificación Anual<br><em>Matemática CSH2</em></h1>
+  <div class="header-sub">3° EMS — Humanidades y Ciencias Económicas · DGES</div>
+  <div class="header-meta">
+    <span class="meta-pill">5 horas semanales</span>
+    <span class="meta-pill">32 semanas totales</span>
+    <span class="meta-pill">4 bloques temáticos</span>
+    <span class="meta-pill">Profesor: Lucas Barboza</span>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-label">Distribución de semanas por bloque</div>
+  <div class="progress-track">
+    <div class="progress-seg mat" title="Matrices y Determinantes: 10 semanas"></div>
+    <div class="progress-seg vec" title="Álgebra Vectorial: 8 semanas"></div>
+    <div class="progress-seg lim" title="Límites y Continuidad: 8 semanas"></div>
+    <div class="progress-seg der" title="Derivadas: 6 semanas"></div>
+  </div>
+  <div class="progress-weeks">
+    <span style="color:#b5451b">■ Matrices y Determinantes (10 sem)</span>
+    <span style="color:#2563a8">■ Álgebra Vectorial (8 sem)</span>
+    <span style="color:#2a7a4b">■ Límites y Continuidad (8 sem)</span>
+    <span style="color:#7c3aed">■ Derivadas (6 sem)</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="top-actions">
+    <button class="btn" onclick="expandAll()">Expandir todo</button>
+    <button class="btn" onclick="collapseAll()">Contraer todo</button>
+    <button class="btn btn-primary" onclick="window.print()">⎙ Imprimir</button>
+  </div>
+
+  <!-- OVERVIEW CARDS -->
+  <div class="overview-grid">
+    <div class="ov-card mat" onclick="toggleSection('mat-block')">
+      <div class="ov-num">10</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Matrices y Determinantes</div>
+      <div class="ov-hint">Operaciones · Det. · Inversa · Sistemas</div>
+    </div>
+    <div class="ov-card vec" onclick="toggleSection('vec-block')">
+      <div class="ov-num">8</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Álgebra Vectorial</div>
+      <div class="ov-hint">Vectores · Prod. interno · Rectas · Planos</div>
+    </div>
+    <div class="ov-card lim" onclick="toggleSection('lim-block')">
+      <div class="ov-num">8</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Límites y Continuidad</div>
+      <div class="ov-hint">Límites · Asíntotas · Teoremas</div>
+    </div>
+    <div class="ov-card der" onclick="toggleSection('der-block')">
+      <div class="ov-num">6</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Derivadas</div>
+      <div class="ov-hint">Concepto · Reglas · Optimización</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 1: MATRICES Y DETERMINANTES
+  ═══════════════════════════════════════════ -->
+  <div class="section-block mat" id="mat-block">
+    <div class="section-header" onclick="toggleSection('mat-block')">
+      <div class="section-icon">🔢</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Matrices y Determinantes</div>
+        <div class="section-weeks-badge">10 semanas · 50 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs mat">
+          <button class="tab-btn active" onclick="switchTab(this,'mat','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'mat','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'mat','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'mat','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'mat','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="mat-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Matrices:</strong> concepto, tipos y operaciones (suma, resta, multiplicación por escalar, producto matricial). Propiedades.</li>
+            <li><span class="dot"></span><strong>Determinantes 2×2 y 3×3:</strong> concepto, menor complementario y adjunto, desarrollo de Laplace, regla de Sarrus y propiedades.</li>
+            <li><span class="dot"></span><strong>Matriz inversa:</strong> existencia y unicidad; cálculo mediante Gauss-Jordan y método de la matriz adjunta.</li>
+            <li><span class="dot"></span><strong>Sistemas de ecuaciones lineales:</strong> equivalencia de sistemas, métodos matriciales (Gauss, Gauss-Jordan, Cramer, inversa). Estudio de compatibilidad.</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="mat-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Álgebra elemental y producto cartesiano.</li>
+            <li><span class="dot"></span>Concepto de función.</li>
+            <li><span class="dot"></span>Resolución de sistemas de dos ecuaciones con dos incógnitas.</li>
+            <li><span class="dot"></span>Posiciones relativas de dos rectas en el plano.</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="mat-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Representación matricial</div>
+              <div class="obj-text">Representar información cuantitativa mediante matrices, reconociendo su utilidad en la organización y análisis de datos económicos y sociales.</div>
+              <ul class="indicators-list">
+                <li>Representa situaciones reales (producción, consumo, transacciones) mediante matrices</li>
+                <li>Identifica el orden de una matriz e interpreta filas y columnas</li>
+                <li>Distingue tipos de matrices: fila, columna, cuadrada, nula, identidad</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Operaciones matriciales</div>
+              <div class="obj-text">Comprender las operaciones básicas entre matrices y sus propiedades.</div>
+              <ul class="indicators-list">
+                <li>Efectúa sumas, restas y el producto fila por columna</li>
+                <li>Determina cuándo son posibles las operaciones según dimensiones</li>
+                <li>Verifica la no conmutatividad del producto y la matriz identidad como neutro</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Determinantes</div>
+              <div class="obj-text">Calcular determinantes de orden 2 y 3 aplicando distintos métodos y analizar sus propiedades.</div>
+              <ul class="indicators-list">
+                <li>Determina el menor complementario y el adjunto de un elemento</li>
+                <li>Calcula determinantes por expansión de Laplace y regla de Sarrus</li>
+                <li>Aplica propiedades para simplificar cálculos</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Matriz inversa</div>
+              <div class="obj-text">Comprender el concepto de matriz inversa y calcularla mediante distintos métodos.</div>
+              <ul class="indicators-list">
+                <li>Determina si una matriz es invertible según su determinante</li>
+                <li>Calcula la inversa por Gauss-Jordan o matriz adjunta</li>
+                <li>Verifica el resultado comprobando A·A⁻¹ = I</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Sistemas de ecuaciones</div>
+              <div class="obj-text">Resolver sistemas de ecuaciones lineales aplicando distintos métodos matriciales y analizar su compatibilidad.</div>
+              <ul class="indicators-list">
+                <li>Resuelve sistemas por Gauss, Gauss-Jordan, Cramer e inversa matricial</li>
+                <li>Determina la compatibilidad de un sistema</li>
+                <li>Interpreta resultados en contextos económicos (equilibrio de precios, producción)</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Tecnología y verificación</div>
+              <div class="obj-text">Utilizar software matemático o planillas electrónicas para automatizar cálculos y verificar resultados.</div>
+              <ul class="indicators-list">
+                <li>Emplea software para sumar, multiplicar, calcular determinantes y resolver sistemas</li>
+                <li>Compara resultados manuales y digitales reflexionando sobre eficiencia</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="mat-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Contextualización inicial:</strong> Introducir el tema a partir de problemas o situaciones contextualizadas (producción, economía, distribución de recursos) de modo que las matrices surjan como herramientas necesarias para organizar y analizar información.
+          </div>
+          <div class="method-box">
+            <strong>Software e integración digital:</strong> Incorporar progresivamente hojas de cálculo o software matemático para verificar resultados y explorar el trabajo con matrices a gran escala, favoreciendo la comprensión conceptual.
+          </div>
+          <div class="method-box">
+            <strong>Comparación de métodos:</strong> Promover la comparación entre distintos métodos de cálculo de determinantes (Laplace, Sarrus, propiedades), incentivando la discusión sobre eficiencia, aplicabilidad y errores frecuentes.
+          </div>
+          <div class="method-box">
+            <strong>Razonamiento sobre sistemas:</strong> Presentar los sistemas lineales desde problemas económicos reales. Proponer tareas de razonamiento: explicar por qué un sistema no tiene solución, justificar por qué un determinante nulo implica no invertibilidad.
+          </div>
+          <div class="method-box">
+            <strong>Integración teórico-práctica:</strong> Articular comprensión de conceptos con aplicaciones en problemas reales, reduciendo el uso de ejercicios rutinarios y favoreciendo un aprendizaje más profundo y significativo.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="mat-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Concepto de matriz · Tipos · Lectura e interpretación</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Suma, resta y multiplicación por escalar · Propiedades</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Producto matricial · No conmutatividad · Matriz identidad</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Aplicaciones matriciales en contextos socioeconómicos</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Determinantes 2×2 · Concepto y cálculo</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Determinantes 3×3 · Laplace · Sarrus · Propiedades</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Matriz inversa · Existencia · Método Gauss-Jordan</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Inversa por adjunta · Verificación · Resolución AX = B</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 9</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Sistemas lineales · Gauss · Gauss-Jordan · Compatibilidad</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 10</div>
+              <div class="week-bar-wrap"><div class="week-bar mat">Regla de Cramer · Integración y problemas aplicados</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 2: ÁLGEBRA VECTORIAL
+  ═══════════════════════════════════════════ -->
+  <div class="section-block vec" id="vec-block">
+    <div class="section-header" onclick="toggleSection('vec-block')">
+      <div class="section-icon">↗</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Álgebra Vectorial</div>
+        <div class="section-weeks-badge">8 semanas · 40 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs vec">
+          <button class="tab-btn active" onclick="switchTab(this,'vec','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'vec','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'vec','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'vec','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'vec','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="vec-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Vectores en R² y R³:</strong> suma de vectores, multiplicación por un escalar y norma de un vector.</li>
+            <li><span class="dot"></span><strong>Producto interno:</strong> cálculo e interpretación; ángulo entre vectores; perpendicularidad y paralelismo.</li>
+            <li><span class="dot"></span><strong>Producto vectorial:</strong> definición, cálculo en R³, interpretación geométrica. Áreas de paralelogramos y triángulos.</li>
+            <li><span class="dot"></span><strong>Ecuaciones de la recta:</strong> vectorial, paramétrica y cartesiana. Paralelismo y perpendicularidad entre rectas.</li>
+            <li><span class="dot"></span><strong>Ecuación del plano en R³:</strong> formas vectorial, paramétrica y cartesiana. Paralelismo entre planos.</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="vec-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Coordenadas cartesianas en el plano y el espacio.</li>
+            <li><span class="dot"></span>Teorema de Pitágoras.</li>
+            <li><span class="dot"></span>Relaciones trigonométricas básicas.</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="vec-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Vectores y operaciones</div>
+              <div class="obj-text">Comprender el concepto de vector en el plano y en el espacio, sus representaciones y operaciones básicas.</div>
+              <ul class="indicators-list">
+                <li>Representa gráficamente vectores en R² y R³</li>
+                <li>Calcula suma, resta, producto por escalar y norma</li>
+                <li>Interpreta geométricamente las operaciones vectoriales</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Producto interno</div>
+              <div class="obj-text">Aplicar el producto interno y analizar su relación con el ángulo entre vectores.</div>
+              <ul class="indicators-list">
+                <li>Calcula el producto interno y determina el ángulo entre vectores</li>
+                <li>Identifica condiciones de perpendicularidad y paralelismo</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Producto vectorial</div>
+              <div class="obj-text">Utilizar el producto vectorial para determinar direcciones perpendiculares y áreas.</div>
+              <ul class="indicators-list">
+                <li>Calcula el producto vectorial e interpreta el vector perpendicular resultante</li>
+                <li>Determina áreas de paralelogramos y triángulos a partir del módulo</li>
+                <li>Aplica el producto vectorial para obtener el vector normal a un plano</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Rectas y planos</div>
+              <div class="obj-text">Representar y analizar rectas y planos mediante ecuaciones vectoriales, paramétricas y cartesianas.</div>
+              <ul class="indicators-list">
+                <li>Escribe ecuaciones de rectas y planos a partir de datos dados</li>
+                <li>Determina relaciones de paralelismo y ortogonalidad</li>
+                <li>Aplica el lenguaje vectorial en problemas de ubicación en el espacio</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="vec-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Situaciones geométricas y físicas:</strong> Partir de contextos donde los vectores aparezcan de manera natural (velocidades, fuerzas, desplazamientos), para que el estudiantado comprenda su necesidad antes de formalizar definiciones.
+          </div>
+          <div class="method-box">
+            <strong>Representaciones dinámicas:</strong> Utilizar GeoGebra 2D y 3D para visualizar operaciones como la suma, el producto por escalar y la norma, favoreciendo interpretaciones que eviten la mecanización.
+          </div>
+          <div class="method-box">
+            <strong>Producto interno y ángulos:</strong> Alternar actividades algebraicas con exploraciones visuales para comprender el significado del producto interno, la relación entre ángulos y la perpendicularidad.
+          </div>
+          <div class="method-box">
+            <strong>Rectas y planos desde problemas:</strong> Introducir rectas y planos a partir de problemas de posición relativa, transformar datos en ecuaciones vectoriales, paramétricas o cartesianas y promover comparaciones entre las distintas formas.
+          </div>
+          <div class="method-box">
+            <strong>Argumentación sobre posiciones relativas:</strong> Abordar el análisis de paralelismo, perpendicularidad y posiciones relativas mediante tareas que inviten a argumentar, más que a aplicar fórmulas de forma automática.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="vec-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Concepto de vector en R² · Representación gráfica · Operaciones básicas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Vectores en R³ · Norma · Interpretaciones geométricas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Producto interno · Ángulo entre vectores · Perpend. y paralelismo</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Producto vectorial en R³ · Interpretación · Cálculo de áreas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Ecuaciones de la recta: vectorial, paramétrica y cartesiana</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Paralelismo y perpendicularidad entre rectas · Posiciones relativas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Ecuación del plano en R³ · Forma vectorial, paramétrica y cartesiana</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar vec">Paralelismo entre planos · Integración y problemas aplicados</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 3: LÍMITES Y CONTINUIDAD
+  ═══════════════════════════════════════════ -->
+  <div class="section-block lim" id="lim-block">
+    <div class="section-header" onclick="toggleSection('lim-block')">
+      <div class="section-icon">∞</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Límites y Continuidad</div>
+        <div class="section-weeks-badge">8 semanas · 40 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs lim">
+          <button class="tab-btn active" onclick="switchTab(this,'lim','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'lim','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'lim','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'lim','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'lim','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="lim-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Funciones definidas por partes:</strong> análisis gráfico y analítico en distintos intervalos.</li>
+            <li><span class="dot"></span><strong>Límite de una función:</strong> concepto, interpretación gráfica y aproximación al valor. Diferencia entre límite y valor funcional.</li>
+            <li><span class="dot"></span><strong>Continuidad:</strong> en un punto y en un intervalo. Tipos de discontinuidad.</li>
+            <li><span class="dot"></span><strong>Límites infinitos y en el infinito:</strong> asíntotas verticales, horizontales y oblicuas.</li>
+            <li><span class="dot"></span><strong>Cálculo de límites:</strong> indeterminaciones, infinitos e infinitésimos equivalentes, comparación de órdenes.</li>
+            <li><span class="dot"></span><strong>Teoremas:</strong> Bolzano (existencia de ceros), Weierstrass (máximo y mínimo) y Darboux (valores intermedios).</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="lim-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Función: definición, dominio, codominio y conjunto imagen. Funciones elementales.</li>
+            <li><span class="dot"></span>Desigualdades e intervalos.</li>
+            <li><span class="dot"></span>Noción intuitiva de límites.</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="lim-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Funciones por partes</div>
+              <div class="obj-text">Analizar funciones definidas por partes, identificando su comportamiento en distintos intervalos.</div>
+              <ul class="indicators-list">
+                <li>Reconoce cada tramo y describe su comportamiento gráfico y analítico</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Concepto de límite</div>
+              <div class="obj-text">Comprender el concepto de límite de una función en un punto y su interpretación gráfica.</div>
+              <ul class="indicators-list">
+                <li>Estima el valor del límite por derecha e izquierda usando gráficos y tablas</li>
+                <li>Distingue entre "tiende a" y valor numérico alcanzado</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Cálculo de límites</div>
+              <div class="obj-text">Aplicar operaciones con límites para calcular a partir de funciones conocidas.</div>
+              <ul class="indicators-list">
+                <li>Calcula límites por propiedades y simplificación algebraica</li>
+                <li>Resuelve indeterminaciones del tipo 0/0</li>
+                <li>Utiliza infinitos e infinitésimos equivalentes</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Límite vs valor funcional</div>
+              <div class="obj-text">Diferenciar entre el valor del límite y el valor de la función en un punto.</div>
+              <ul class="indicators-list">
+                <li>Identifica casos donde el límite existe aunque la función no esté definida</li>
+                <li>Ejemplifica gráfica y analíticamente la diferencia</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Continuidad</div>
+              <div class="obj-text">Analizar la continuidad de una función en un punto y en un intervalo.</div>
+              <ul class="indicators-list">
+                <li>Reconoce las tres condiciones de continuidad</li>
+                <li>Clasifica funciones como continuas o discontinuas, identificando el tipo</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Límites infinitos y asíntotas</div>
+              <div class="obj-text">Explorar los límites infinitos, comportamiento en el infinito y determinar asíntotas.</div>
+              <ul class="indicators-list">
+                <li>Interpreta el comportamiento cuando x→∞ o f→∞</li>
+                <li>Determina ecuaciones de asíntotas verticales, horizontales y oblicuas</li>
+                <li>Compara órdenes de infinitos para el cálculo de límites</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Teoremas de continuidad</div>
+              <div class="obj-text">Comprender y aplicar los teoremas de Weierstrass, Bolzano y Darboux.</div>
+              <ul class="indicators-list">
+                <li>Enuncia con lenguaje propio cada teorema</li>
+                <li>Aplica el teorema de Bolzano para garantizar la existencia de ceros</li>
+                <li>Argumenta la validez del teorema de Darboux mediante gráficos y demostración</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="lim-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Visualización dinámica:</strong> Utilizar gráficos dinámicos en GeoGebra para explorar la aproximación a un punto desde izquierda y derecha, favoreciendo la intuición visual del concepto de límite.
+          </div>
+          <div class="method-box">
+            <strong>Situaciones reales:</strong> Proponer actividades en las que el grupo construya funciones definidas por tramos que modelen situaciones reales (tarifas escalonadas, sistemas de impuestos progresivos), de modo que la necesidad de analizar continuidad y límites surja naturalmente.
+          </div>
+          <div class="method-box">
+            <strong>Evitar el formalismo prematuro:</strong> Privilegiar la visualización, el cálculo numérico y el uso de tablas antes de operar algebraicamente. Incluir tareas de exploración como completar tablas con valores que se aproximan al punto de interés.
+          </div>
+          <div class="method-box">
+            <strong>Distinción conceptual límite/valor:</strong> Promover discusiones que obliguen a justificar la diferencia entre límite y valor funcional. Solicitar explicaciones verbales: ¿Qué aspectos necesitás observar para comprender el límite en este punto?
+          </div>
+          <div class="method-box">
+            <strong>Teoremas desde representaciones gráficas:</strong> Presentar los teoremas de continuidad desde lo gráfico antes que el lenguaje formal. Proponer problemas de argumentación: "Explicá por qué la función debe cortar al eje en algún punto".
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="lim-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Funciones definidas por partes · Análisis gráfico y analítico</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Concepto intuitivo de límite · Tablas · GeoGebra</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Propiedades y álgebra de límites · Indeterminación 0/0</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Continuidad en un punto · Tres condiciones · Tipos de discontinuidad</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Límites infinitos · Comportamiento en el infinito</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Asíntotas verticales, horizontales y oblicuas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Infinitos e infinitésimos equivalentes · Comparación de órdenes</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar lim">Teoremas Bolzano, Weierstrass y Darboux · Argumentación y aplicación</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 4: DERIVADAS
+  ═══════════════════════════════════════════ -->
+  <div class="section-block der" id="der-block">
+    <div class="section-header" onclick="toggleSection('der-block')">
+      <div class="section-icon">𝑑/𝑑𝑥</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Derivadas</div>
+        <div class="section-weeks-badge">6 semanas · 30 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs der">
+          <button class="tab-btn active" onclick="switchTab(this,'der','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'der','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'der','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'der','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'der','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="der-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Concepto de derivada:</strong> interpretación geométrica como pendiente de la recta tangente. Razón de cambio.</li>
+            <li><span class="dot"></span><strong>Cálculo de la derivada:</strong> mediante el límite del cociente incremental.</li>
+            <li><span class="dot"></span><strong>Derivabilidad y continuidad:</strong> relación entre ambos conceptos. Derivadas laterales y puntos no derivables.</li>
+            <li><span class="dot"></span><strong>Función derivada:</strong> significado, obtención, fórmulas básicas y álgebra de derivadas (suma, resta, producto, cociente, composición).</li>
+            <li><span class="dot"></span><strong>Aplicaciones:</strong> crecimiento, extremos relativos y resolución de problemas de optimización.</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="der-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Pendiente de una recta y ecuación de la recta.</li>
+            <li><span class="dot"></span>Límites y continuidad (bloque anterior).</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="der-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Concepto de derivada</div>
+              <div class="obj-text">Comprender el concepto de derivada de una función en un punto.</div>
+              <ul class="indicators-list">
+                <li>Explica la derivada como límite del cociente incremental</li>
+                <li>Reconoce su interpretación como razón de cambio en contextos concretos</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Interpretación geométrica</div>
+              <div class="obj-text">Interpretar geométricamente la derivada como la pendiente de la recta tangente a la curva.</div>
+              <ul class="indicators-list">
+                <li>Relaciona el valor de la derivada con la pendiente de la tangente</li>
+                <li>Identifica gráficamente intervalos de crecimiento, decrecimiento y tangente horizontal</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Derivabilidad y continuidad</div>
+              <div class="obj-text">Analizar la relación entre derivabilidad y continuidad; estudiar las derivadas laterales.</div>
+              <ul class="indicators-list">
+                <li>Reconoce que toda función derivable en un punto es continua en él</li>
+                <li>Identifica puntos singulares como casos de no derivabilidad</li>
+                <li>Distingue derivadas laterales e interpreta su diferencia</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Función derivada</div>
+              <div class="obj-text">Comprender el concepto de función derivada, deducir fórmulas básicas y aplicar el álgebra de derivadas.</div>
+              <ul class="indicators-list">
+                <li>Obtiene la función derivada y analiza su expresión algebraica</li>
+                <li>Deduce fórmulas básicas a partir de la definición</li>
+                <li>Realiza derivaciones de suma, resta, producto, cociente y composición</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Crecimiento y extremos</div>
+              <div class="obj-text">Interpretar la función derivada para el estudio del crecimiento y de los extremos relativos.</div>
+              <ul class="indicators-list">
+                <li>Analiza el signo de la derivada para determinar intervalos de crecimiento/decrecimiento</li>
+                <li>Identifica puntos de máximo o mínimo y los interpreta en su contexto</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Optimización</div>
+              <div class="obj-text">Aplicar la derivada en la resolución de problemas de optimización en contextos reales.</div>
+              <ul class="indicators-list">
+                <li>Modela y resuelve problemas de maximización/minimización (áreas, costos, beneficios)</li>
+                <li>Justifica los resultados a partir del análisis de la derivada y el contexto</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="der-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Construcción desde el cociente incremental:</strong> Construir el concepto de derivada a partir del cociente incremental y de aproximaciones numéricas, alternando el análisis gráfico con simulaciones que favorezcan la interpretación como razón de cambio.
+          </div>
+          <div class="method-box">
+            <strong>Software de representación:</strong> Utilizar GeoGebra para comparar una función con su derivada, identificar máximos y mínimos, analizar intervalos de crecimiento y verificar resultados analíticos.
+          </div>
+          <div class="method-box">
+            <strong>Inducción de reglas:</strong> Promover la formulación de reglas de derivación a partir de patrones observados en ejemplos sencillos, priorizando la comprensión conceptual por sobre la aplicación mecánica de algoritmos.
+          </div>
+          <div class="method-box">
+            <strong>Optimización en contexto:</strong> Plantear problemas de optimización en contextos económicos reales que requieran justificar las decisiones adoptadas e interpretar los resultados en función del modelo utilizado.
+          </div>
+          <div class="method-box">
+            <strong>Argumentación y análisis de errores:</strong> Favorecer explicaciones verbales y escritas, el análisis de errores y la argumentación en torno a la derivabilidad, la continuidad y la presencia de puntos singulares.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="der-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Cociente incremental · Concepto de derivada · Interpretación geométrica</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Derivabilidad vs continuidad · Derivadas laterales · Puntos singulares</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Función derivada · Fórmulas básicas · Reglas de suma y resta</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Álgebra de derivadas: producto, cociente y regla de la cadena</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Crecimiento, decrecimiento y extremos relativos · Análisis de funciones</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar der">Problemas de optimización · Aplicaciones económicas · Integración</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BIBLIOGRAFÍA
+  ═══════════════════════════════════════════ -->
+  <div class="bib-section">
+    <div class="bib-header" onclick="toggleBib()">
+      <div style="font-size:1.3rem">📚</div>
+      <div style="flex:1">
+        <div class="bib-header-title">Bibliografía y recursos</div>
+        <div class="bib-header-sub">Docentes · Estudiantes · Referencias del programa</div>
+      </div>
+      <div class="bib-chevron" id="bib-chevron">▾</div>
+    </div>
+    <div class="bib-body" id="bib-body" style="max-height:0;">
+      <div class="bib-body-inner">
+        <div class="bib-tabs">
+          <button class="bib-tab-btn" id="bib-tab-doc" onclick="switchBibTab('doc')">Para docentes</button>
+          <button class="bib-tab-btn" id="bib-tab-est" onclick="switchBibTab('est')">Para estudiantes</button>
+          <button class="bib-tab-btn" id="bib-tab-ref" onclick="switchBibTab('ref')">Referencias del programa</button>
+        </div>
+
+        <!-- Panel docentes -->
+        <div id="bib-doc" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Recursos para docentes</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Plataforma CREA · Grupo MATEMAC</div>
+              <div class="bib-author">ANEP – DGES</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Introducción al Álgebra Lineal</div>
+              <div class="bib-author">Aemilius I., Cerminara M., Mesa A. y Peláez F. — Mastergraf SRL</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Geometría analítica y álgebra</div>
+              <div class="bib-author">Fernández W. y Castro C. (2004) — Kapelusz, Uruguay</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Libro interactivo</div>
+              <div class="bib-title">Principios de Álgebra Lineal</div>
+              <div class="bib-author">García J., Moreno S. y Patiño M. (2020) — Fondo Editorial Pascual Bravo</div>
+              <a class="bib-link" href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/Principios_Algebra_Lineal-JS/index.html" target="_blank">proyectodescartes.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">GeoGebra — Herramientas y recursos</div>
+              <a class="bib-link" href="https://www.geogebra.org/" target="_blank">geogebra.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Álgebra lineal</div>
+              <div class="bib-author">Grossman S. I. (2012) — McGraw-Hill</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Matemáticas para administración y economía</div>
+              <div class="bib-author">Haeussler E. y Paul R. (2003) — Pearson Education, México</div>
+              <a class="bib-link" href="https://es.scribd.com/doc/315827206/Matematicas-Para-Administracion-y-Economia" target="_blank">Ver en Scribd ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Matemáticas aplicadas a las ciencias sociales II</div>
+              <div class="bib-author">Obra colectiva Edebé (2023) — Edebé</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">Khan Academy en español</div>
+              <a class="bib-link" href="https://es.khanacademy.org/" target="_blank">es.khanacademy.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Precálculo. Matemáticas para el cálculo (6.ª ed.)</div>
+              <div class="bib-author">Stewart J., Redlin L. y Watson S. (2012) — Cengage Learning</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Panel estudiantes -->
+        <div id="bib-est" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Recursos para estudiantes</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Matemática II</div>
+              <div class="bib-author">Buschiazzo N., Fongi E., González M. y Lagreca L. (2000) — Santillana</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Matemática I. Bachillerato</div>
+              <div class="bib-author">Colera J., García R. y Oliveira M. J. (2007) — Grupo ANAYA, España</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Matemática II. Bachillerato</div>
+              <div class="bib-author">Colera J., García R. y Oliveira M. J. (2007) — Grupo ANAYA, España</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Libro interactivo</div>
+              <div class="bib-title">Matrices, determinantes y sistemas de ecuaciones <span style="font-size:.7rem;background:#fdf1ee;color:#b5451b;padding:.1rem .4rem;border-radius:4px;margin-left:.3rem;">Recomendado</span></div>
+              <div class="bib-author">García Cebraina M. J. (2020) — Fondo Editorial Pascual Bravo</div>
+              <a class="bib-link" href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/AlgebraLinealBachillerato-JS/index.html" target="_blank">proyectodescartes.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Libro interactivo</div>
+              <div class="bib-title">Principios de Álgebra lineal</div>
+              <div class="bib-author">García Mora J., Moreno Jiménez S. y Patiño Jaramillo M. (2022) — Fondo Editorial Pascual Bravo</div>
+              <a class="bib-link" href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/Principios_Algebra_Lineal-JS/index.html?page=2" target="_blank">proyectodescartes.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">GeoGebra — Herramientas y recursos</div>
+              <a class="bib-link" href="https://www.geogebra.org/" target="_blank">geogebra.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 PDF</div>
+              <div class="bib-title">Capítulo 1: Matrices</div>
+              <div class="bib-author">González Pascual L. y Valdés Menéndez A. (2014) — Matemáticas II, 2° Bachillerato, Marea Verde</div>
+              <a class="bib-link" href="https://www.apuntesmareaverde.org.es/grupos/mat/LOMLOE/Bachillerato/BC2%2001%20Matrices.pdf" target="_blank">Ver PDF ↗</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Panel referencias -->
+        <div id="bib-ref" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Referencias bibliográficas del programa</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Uruguay en PISA 2015 — Informe de Resultados</div>
+              <div class="bib-author">ANEP (2017)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Marco conceptual de Matemática — Programa PISA Uruguay</div>
+              <div class="bib-author">ANEP (2022)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Programa de Educación Media Superior DGES-DGETP, tramo 7, grado 1°</div>
+              <div class="bib-author">ANEP (2023)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Orientaciones para el abordaje: Educación en Sexualidad (Res. N.º 708/024)</div>
+              <div class="bib-author">ANEP (2024)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">IA para enseñar, enseñar IA — Marco referencial docente sobre inteligencia artificial</div>
+              <div class="bib-author">Ceibal – ANEP (2025)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Estrategias de enseñanza: otra mirada al quehacer en el aula</div>
+              <div class="bib-author">Anijovich R. (2010) — Aique</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Capítulo</div>
+              <div class="bib-title">Fundamentos y método de la didáctica de las Matemáticas</div>
+              <div class="bib-author">Brousseau G. (1993) — en: Lecturas de didáctica de las matemáticas, escuela francesa (pp. 33–115)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Artículo</div>
+              <div class="bib-title">Tratamiento didáctico interdisciplinario de funciones matemáticas</div>
+              <div class="bib-author">Castillo Y. y Gamboa M. (2020) — Revista Didasc@lia</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Didáctica Práctica para enseñanza media y superior (p. 164)</div>
+              <div class="bib-author">Fiore E. y Leymonié J. (2007) — Editorial Grupo Magro</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">La educación matemática realista y su aplicación en el aula de clases</div>
+              <div class="bib-author">Mendoza R., Rocha V., Arbañil R. et al. (2023) — Editorial Mar Caribe</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Educación y Derechos Humanos: orientaciones para el aula</div>
+              <div class="bib-author">Ministerio de Educación y Cultura – Uruguay (2019)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Capítulo</div>
+              <div class="bib-title">La competencia matemática en PISA</div>
+              <div class="bib-author">Rico L. (2005) — en: La enseñanza de las matemáticas y el Informe PISA (pp. 21–40), Santillana</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Matemática CSH2 · 3° EMS HCE · DGES — Versión final Comisión de Programa · 5 horas semanales · Profesor: Lucas Barboza
+</footer>
+
+<script>
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.section-block').forEach(b => b.classList.add('open'));
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.section-block').forEach(b => b.classList.remove('open'));
+  }
+
+  function switchTab(btn, prefix, tabName) {
+    const block = btn.closest('.section-block');
+    block.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    block.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById(prefix + '-' + tabName);
+    if (panel) panel.classList.add('active');
+  }
+
+  function toggleBib() {
+    const body = document.getElementById('bib-body');
+    const chev = document.getElementById('bib-chevron');
+    if (body.style.maxHeight === '0px' || body.style.maxHeight === '') {
+      body.style.maxHeight = '8000px';
+      chev.style.transform = 'rotate(180deg)';
+      switchBibTab('doc');
+    } else {
+      body.style.maxHeight = '0px';
+      chev.style.transform = '';
+    }
+  }
+
+  function switchBibTab(tab) {
+    ['doc','est','ref'].forEach(t => {
+      document.getElementById('bib-' + t).style.display = t === tab ? 'block' : 'none';
+      const btn = document.getElementById('bib-tab-' + t);
+      if (btn) {
+        btn.classList.toggle('active', t === tab);
+        if (t === tab) {
+          btn.style.background = '#1a1714';
+          btn.style.borderColor = '#1a1714';
+          btn.style.color = '#f5f2eb';
+        } else {
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
